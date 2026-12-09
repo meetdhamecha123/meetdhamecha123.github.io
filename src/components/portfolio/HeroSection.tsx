@@ -2,14 +2,6 @@ import profileImg from "@/assets/profile.jpg";
 import { Github, Linkedin, Mail, MapPin, Phone, Sparkles, Wifi } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const stats = [
-  { value: "20", label: "Projects Built" },
-  { value: "2+", label: "Years Experience" },
-  { value: "80%", label: "LLM Cost Saved" },
-  { value: "100×", label: "Query Speedup" },
-  { value: "30K+", label: "Lines of Code" },
-];
-
 const chips = [
   "RAG / CAG Systems",
   "PageIndex / Vectorless RAG",
@@ -113,16 +105,6 @@ const HeroSection = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Stats row */}
-        <div className={`grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4 mt-8 md:mt-12 pt-6 md:pt-8 border-t border-border ${isVisible ? "animate-fade-up" : "opacity-0"}`} style={{ animationDelay: "400ms" }}>
-          {stats.map((s, i) => (
-            <div key={s.label} className="text-center md:text-left group cursor-default" style={{ animationDelay: `${400 + i * 80}ms` }}>
-              <div className="text-2xl md:text-3xl font-bold text-primary font-mono tabular-nums group-hover:scale-110 transition-transform duration-300 inline-block">{s.value}</div>
-              <div className="text-xs text-foreground/65 mt-1 uppercase tracking-wider">{s.label}</div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

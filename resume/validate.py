@@ -30,6 +30,7 @@ FACTS = ["May 2026 – Oct 2026", "Jan 2025 – May 2026", "Jul 2024 – Dec 202
          "47 actions", "27.1 s to 3.7 s", "~60 s to ~14 s", "89 automated tests", "270 / 270",
          "~7× cheaper", "100× query speedup", "~5 ms", "820 ms to under 190 ms", "500K+ records/week", "85%+"]
 LINKS = {"mailto:meetdhamecha82@gmail.com", "tel:+918401447120",
+         "https://meetdhamecha123.github.io/",
          "https://www.linkedin.com/in/meet-dhamecha-616021236", "https://github.com/meetdhamecha123",
          "https://developers.aivana.ai/", "https://lnkd.in/p/d7pNJNY3", "https://lnkd.in/p/dRrSVznf",
          "https://github.com/meetdhamecha/switchboard-ai", "https://lnkd.in/p/db5sTUbC"}
