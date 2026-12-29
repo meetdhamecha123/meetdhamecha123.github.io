@@ -1,0 +1,42 @@
+{
+  "years": "2.8",
+  "headline": "Python Backend & Generative AI Engineer",
+  "skills": {
+    "Programming and backend": "Python, FastAPI, Django REST Framework, asyncio, Celery, REST APIs, WebSockets",
+    "Generative AI and agents": "LangGraph, LangChain, MCP, RAG, structured outputs, tool calling, agent orchestration",
+    "Databases and retrieval": "PostgreSQL, Redis, MongoDB, SQLite, Qdrant, pgvector, ChromaDB, hybrid search",
+    "Cloud and deployment": "AWS EC2, Lambda, S3, Docker, CI/CD",
+    "Testing and development": "Pytest, pytest-asyncio, Git, GitHub Actions, Postman"
+  },
+  "jobs": [
+    {
+      "company": "Sattvam Soft",
+      "title": "Python Developer",
+      "dates": "May 2026 – October 2026",
+      "bullets": [
+        "Built the developer API for Aivana AI Studio so applications could request one combined answer from multiple models and stream it as it arrived.",
+        "Implemented revocable API keys, prepaid billing with Stripe, and workspace rate limits. Rejected requests returned retry instructions without using customer credit.",
+        "Coordinated KathaToon AI rendering jobs with Celery and Redis. Stored progress in PostgreSQL so the dashboard could recover a job’s state after a refresh."
+      ]
+    },
+    {
+      "company": "TeamOpine Solutions",
+      "title": "Python Developer",
+      "dates": "January 2025 – May 2026",
+      "bullets": [
+        "Built FastAPI services with role-based access and Pydantic validation. Moved long-running tasks to Celery workers backed by Redis.",
+        "Indexed documents by page and combined keyword and vector retrieval so users could trace answers to the source page, including text extracted with OCR.",
+        "Connected LangGraph workflows to Telegram and WhatsApp and exposed model tools through MCP servers. Added local Ollama inference for tasks that could run without a hosted model."
+      ]
+    },
+    {
+      "company": "Zerobit Infotech",
+      "title": "Software Engineer",
+      "dates": "July 2024 – December 2024",
+      "bullets": [
+        "Built Django REST Framework endpoints for multi-tenant applications and optimized PostgreSQL and MySQL queries.",
+        "Deployed Python services on Ubuntu with Nginx, Gunicorn and PostgreSQL connection pooling."
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 1] aivana ai developer project 
 
 Aivana AI Studio — Multi-Model AI Developer Platform
-Client project · Sattvam Soft (Python Developer, May 2026 – Present) · developers.aivana.ai
+Client project · Sattvam Soft (Python Developer, May 2026 – October 2026) · developers.aivana.ai
 
 Built the developer platform for a multi-model AI API: one endpoint that routes each request across multiple LLMs and returns one combined answer, with standard and SSE streaming endpoints.
 Built API key management: keys shown only once, live/test prefixes, masking, rename, instant revocation and per-key usage tracking.

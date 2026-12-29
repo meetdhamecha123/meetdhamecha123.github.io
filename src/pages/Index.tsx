@@ -1,31 +1,20 @@
 import Navbar from "@/components/portfolio/Navbar";
 import HeroSection from "@/components/portfolio/HeroSection";
-import AboutSection from "@/components/portfolio/AboutSection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import SkillsSection from "@/components/portfolio/SkillsSection";
-import ProjectsSection from "@/components/portfolio/ProjectsSection";
-import WhatIBringSection from "@/components/portfolio/WhatIBringSection";
+import ProjectsSection, { AdditionalProjects } from "@/components/portfolio/ProjectsSection";
 import ContactSection from "@/components/portfolio/ContactSection";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <WhatIBringSection />
-      <ContactSection />
-      <footer className="py-8 text-center text-xs text-muted-foreground border-t border-border">
-        <div className="max-w-6xl mx-auto px-6">
-          <p className="mb-1">© {new Date().getFullYear()} Meet Dhamecha. Built with passion & React.</p>
-          <p className="text-muted-foreground/50">Python Backend & AI Engineer — Surat, India</p>
-        </div>
-      </footer>
-    </div>
-  );
-};
-
-export default Index;
+export default function Index() {
+  return <>
+    <Navbar /><HeroSection />
+    <main><ExperienceSection /><ProjectsSection /><SkillsSection /><AdditionalProjects />
+      <section id="education" className="portfolio-section"><h2>Education</h2>
+        <h3 className="text-xl font-semibold">Bachelor of Science in Information Technology</h3>
+        <p className="mt-2">Veer Narmad South Gujarat University · 2020 – 2024</p>
+        <p className="text-sm text-muted-foreground">J.P. Dawer Institute of Information Science &amp; Technology, Surat</p>
+      </section><ContactSection />
+    </main>
+    <footer className="border-t border-border py-6 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Meet Dhamecha</footer>
+  </>;
+}

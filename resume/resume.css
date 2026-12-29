@@ -1,0 +1,23 @@
+@font-face { font-family: Inter; src: url("fonts/inter-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: Inter; src: url("fonts/inter-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: Inter; src: url("fonts/inter-latin-700-normal.woff2"); font-weight: 700; }
+@page { size: A4; margin: 14mm 16mm 13mm; }
+* { box-sizing: border-box; }
+body { max-width: 178mm; margin: 0 auto; font: 10.5pt/1.38 Inter, Arial, sans-serif; color: #17232b; }
+h1 { padding-top: 3pt; margin: 0; font-size: 24pt; line-height: 1.15; }
+.subtitle { font-size: 13pt; font-weight: 600; margin-top: 2pt; }
+h2 { border-bottom: 1px solid #52636a; margin: 10pt 0 4pt; padding-bottom: 2pt; font-size: 12pt; color: #263e48; break-after: avoid; }
+h3 { margin: 7pt 0 1pt; font-size: 11pt; break-after: avoid; }
+p { margin: 2pt 0; }
+.meta, .contact { font-size: 9.7pt; color: #344952; }
+a { color: #194a61; text-decoration: underline; }
+ul { margin: 3pt 0 4pt; padding-left: 15pt; }
+li { margin: 1.5pt 0; }
+h2.page-start ~ h3 { margin-top: 12pt; }
+h2.page-start ~ ul li { margin-bottom: 3.5pt; }
+h2.compact ~ * { line-height: 1.29; }
+h2.compact ~ h3 { margin-top: 5pt; }
+h2.compact ~ ul { margin: 1pt 0 2pt; }
+h2.compact ~ ul li { margin: 1pt 0; }
+.page-start { break-before: page; margin-top: 0; }
+@media screen { body { padding: 20px 0; } }

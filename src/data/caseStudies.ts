@@ -13,9 +13,11 @@ export type Result = { label: string; before?: string; after: string };
 
 export type CaseStudy = {
   id: string;
-  kind: "client" | "personal";
+  kind: "client" | "personal" | "professional";
   title: string;
   tagline: string;
+  summary?: string;
+  badges?: string[];
   meta?: string;
   status?: string;
   links?: { label: string; href: string }[];
@@ -31,11 +33,15 @@ export const caseStudies: CaseStudy[] = [
   // ─── Client projects · Sattvam Soft ───────────────────────────────────────
   {
     id: "aivana",
+    status: "Public developer platform and playground",
+    responsibilities: ["Built the multi-model API, streaming responses, API key management, prepaid balances and workspace limits.", "Added per-key usage reporting and developer SDKs."],
+    summary: "I built streaming access, per-key billing and rate limits for developers using several language models through one API.",
+    badges: ["Python", "SSE", "Stripe", "DynamoDB"],
     kind: "client",
     title: "Aivana AI Studio",
     tagline: "Multi-Model AI Developer Platform",
     meta: "May 2026 – Oct 2026",
-    links: [{ label: "developers.aivana.ai", href: "https://developers.aivana.ai" }],
+    links: [{ label: "Developer platform", href: "https://developers.aivana.ai" }, { label: "Documentation", href: "https://developers.aivana.ai/docs/introduction" }, { label: "Playground", href: "https://developers.aivana.ai/playground" }],
     stack: [{ items: ["Amazon DynamoDB", "Stripe", "SSE streaming", "Python & Node.js SDKs", "CLI"] }],
     description:
       "A developer platform for a multi-model AI API: one endpoint that routes each request across multiple LLMs and returns one combined answer, with standard and SSE streaming endpoints.",
@@ -267,6 +273,8 @@ export const caseStudies: CaseStudy[] = [
   // ─── Personal projects ───────────────────────────────────────────────────
   {
     id: "synapse",
+    summary: "I built a workspace that answers questions over databases and documents, then checks SQL totals and links document answers to the source page.",
+    badges: ["FastAPI", "LangGraph", "DuckDB", "Qdrant"],
     kind: "personal",
     title: "Synapse",
     tagline: "Verified AI Data Workspace",
@@ -341,7 +349,7 @@ export const caseStudies: CaseStudy[] = [
         desc: "Plan → parallel search (Tavily + Exa) → full-page read (Firecrawl) → critic loop → answer with citations. Scraped websites become spreadsheets that are automatically registered as queryable data sources.",
       },
       {
-        title: "Production reliability",
+        title: "Reliability",
         points: [
           "Background ingestion on a queue.",
           "Self-healing index: documents marked indexed but holding no vectors are re-ingested on startup.",
@@ -358,29 +366,31 @@ export const caseStudies: CaseStudy[] = [
       "Deployed on AWS (EC2 + Amplify) with Docker Compose; wrote 89 tests and an evaluation harness.",
     ],
     results: [
-      { label: "Retrieval latency", before: "27.1 s", after: "3.7 s (7× faster)" },
+      { label: "Retrieval latency", before: "27.1 s", after: "3.7 s" },
       { label: "Time to first token", before: "29.0 s", after: "12.9 s" },
       { label: "Fully verified database answer", before: "~60 s", after: "~14 s" },
       { label: "Groundedness (claims backed by source)", before: "0.00", after: "0.92" },
     ],
     resultsNote:
-      "The retrieval speedup came from reranking the merged results once instead of once per sub-query — the reranker had been running 5–11 times per question, and about 80% of that work was thrown away.",
+      "Personal profiling run reported in the project notes. The retrieval speedup came from reranking the merged results once instead of once per sub-query — the reranker had been running 5–11 times per question, and about 80% of that work was thrown away.",
   },
   {
     id: "switchboard",
+    summary: "I built a local gateway that gives applications a common streaming interface and retries another model when a provider is unavailable.",
+    badges: ["FastAPI", "asyncio", "SSE", "Docker"],
     kind: "personal",
     title: "Switchboard AI",
     tagline: "Local Multi-Model LLM Gateway",
-    meta: "Open source (MIT) · Sep 2026",
+    meta: "Open source (MIT) · September 2026",
     links: [
       { label: "GitHub", href: "https://github.com/meetdhamecha/switchboard-ai" },
       { label: "LinkedIn post", href: "https://lnkd.in/p/db5sTUbC" },
     ],
     description:
-      "A local, OpenAI-compatible API gateway that puts 17 LLMs (Claude, Gemini, GPT-OSS) behind one address. Every provider has its own API, format and failure modes, and teams tend to send every request — even a greeting — to the most expensive flagship model. Switchboard sits between the application and the models: clients send one standard OpenAI-format request, and Switchboard classifies the task, picks the model and how much “thinking” it gets, and switches to the next candidate if a model is rate-limited or down. Every response reports its tokens and cost. Under the hood it manages long-running CLI processes, converts each provider's output into one common event stream, and protects the local server against cross-site and DNS-rebinding attacks.",
+      "A local, OpenAI-compatible API gateway that exposes available provider models behind one address. Every provider has its own API, format and failure modes, and teams tend to send every request — even a greeting — to the most expensive flagship model. Switchboard sits between the application and the models: clients send one standard OpenAI-format request, and Switchboard classifies the task, picks the model and how much “thinking” it gets, and switches to the next candidate if a model is rate-limited or down. Every response reports its tokens and cost. Under the hood it manages long-running CLI processes, converts each provider's output into one common event stream, and protects the local server against cross-site and DNS-rebinding attacks.",
     stack: [
       { layer: "Backend", items: ["Python", "FastAPI", "asyncio", "Server-Sent Events", "Pydantic", ".env config"] },
-      { layer: "LLM providers", items: ["Claude Code CLI (12 Claude models)", "Antigravity CLI (Gemini 3.x, GPT-OSS 120B)", "Optional Anthropic API (pay per token)"] },
+      { layer: "LLM providers", items: ["Claude Code CLI", "Antigravity CLI (Gemini 3.x, GPT-OSS 120B)", "Optional Anthropic API (pay per token)"] },
       { layer: "API compatibility", items: ["OpenAI-compatible /v1/chat/completions", "/v1/models"] },
       { layer: "Process management", items: ["Subprocess pool (JSON over stdin/stdout)", "Warm spare processes", "Concurrency queue", "Crash recovery"] },
       { layer: "Auth automation", items: ["Hidden-terminal driving with pyte for Google OAuth sign-in"] },
@@ -391,7 +401,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "One OpenAI-compatible API",
         points: [
-          "29 model options covering 17 distinct LLMs: 12 Anthropic, 4 Google and 1 OpenAI.",
+          "The model list reflects the configured providers. Routing modes and provider aliases also appear as selectable options.",
           "Existing OpenAI SDK code works by switching the base URL to localhost:8000/v1.",
         ],
       },
@@ -448,15 +458,12 @@ export const caseStudies: CaseStudy[] = [
     ],
     responsibilities: [
       "Designed and built the full system: the FastAPI server (29 routes), the provider layer and its common event format, the routing and orchestration engines, the process pool, the streaming pipeline, the web UI and deployment scripts.",
-      "Built and ran the test harness that benchmarked all 29 model options.",
+      "Exercised 29 selectable entries in the September 2026 local test harness, including routing modes.",
       "Wrote the documentation (a 57 KB README with architecture and workflow diagrams) and released the project as MIT open source.",
     ],
     results: [
-      { label: "Models through one API", after: "29 options / 17 LLMs — 27 of 29 work on Claude Pro + Google AI Pro" },
-      { label: "Test prompts answered correctly", after: "270 / 270" },
-      { label: "Cost per request (Auto vs flagship-only)", before: "~$0.03", after: "~$0.004 (up to ~7× cheaper)" },
-      { label: "Typical latency", after: "Claude ~2–5 s · Gemini ~10–30 s" },
-      { label: "Failover", after: "Verified — requests continue when a model is unavailable" },
+      { label: "Local compatibility run, September 26, 2026", after: "270 passed and 20 failed across 290 checks (10 cases × 29 selectable entries)." },
     ],
+    resultsNote: "Run against localhost. Availability depends on the installed providers and account.",
   },
 ];

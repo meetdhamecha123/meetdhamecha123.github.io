@@ -14,26 +14,22 @@ from pathlib import Path
 import pymupdf
 
 HERE = Path(__file__).resolve().parent
-PDF = HERE.parent / "public" / "Meet_Dhamecha_Resume.pdf"
-PREVIEW = HERE / "preview"
+PDF = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "public" / "Meet_Dhamecha_Resume.pdf"
+PREVIEW = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "preview"
 MM = 72 / 25.4
 MARGIN = {"top": 14 * MM, "right": 16 * MM, "bottom": 13 * MM, "left": 16 * MM}
 
-HEADINGS = ["PROFESSIONAL SUMMARY", "TECHNICAL SKILLS", "PROFESSIONAL EXPERIENCE", "PROJECTS", "EDUCATION"]
-IN_ORDER = ["Sattvam Soft", "TeamOpine Solutions", "Zerobit Infotech", "Synapse", "Switchboard AI",
-            "Database Insight Assistant", "Database Communicator RAG", "Document Intelligence System",
-            "Full-Stack E-Commerce", "Bachelor of Science in Information Technology"]
-FACTS = ["May 2026 – Oct 2026", "Jan 2025 – May 2026", "Jul 2024 – Dec 2024", "2020 – 2024",
-         "Aivana AI Studio", "KathaToon AI", "Pixtura", "AI Video Upscaling",
-         "meetdhamecha82@gmail.com", "+91 8401447120",
-         "over 60%", "80%", "1,000+ daily requests", "95%+ uptime", "40–60%", "5–10 ms",
-         "47 actions", "27.1 s to 3.7 s", "~60 s to ~14 s", "89 automated tests", "270 / 270",
-         "~7× cheaper", "100× query speedup", "~5 ms", "820 ms to under 190 ms", "500K+ records/week", "85%+"]
-LINKS = {"mailto:meetdhamecha82@gmail.com", "tel:+918401447120",
-         "https://meetdhamecha123.github.io/",
+HEADINGS = ["PROFESSIONAL SUMMARY", "CORE TECHNICAL SKILLS", "PROFESSIONAL EXPERIENCE", "COMPANY PROJECTS", "PERSONAL PROJECTS", "EDUCATION"]
+FACTS = ["2.8 years", "May 2026 – October 2026", "January 2025 – May 2026", "July 2024 – December 2024",
+         "2020 – 2024", "HireSense AI", "2,971", "160", "46 tests",
+         "meetdhamecha82@gmail.com", "+91 8401447120"]
+IN_ORDER = ["Professional Experience", "Python Developer | Sattvam Soft", "Python Developer | TeamOpine Solutions",
+            "Software Engineer | Zerobit Infotech", "Company Projects", "Pixtura", "Document Intelligence System", "Multi-Site Data Collection",
+            "Personal Projects", "HireSense AI", "Switchboard AI", "Education",
+            "Bachelor of Science in Information Technology"]
+LINKS = {"mailto:meetdhamecha82@gmail.com", "tel:+918401447120", "https://meetdhamecha123.github.io/",
          "https://www.linkedin.com/in/meet-dhamecha-616021236", "https://github.com/meetdhamecha123",
-         "https://developers.aivana.ai/", "https://lnkd.in/p/d7pNJNY3", "https://lnkd.in/p/dRrSVznf",
-         "https://github.com/meetdhamecha/switchboard-ai", "https://lnkd.in/p/db5sTUbC"}
+         "https://github.com/meetdhamecha/switchboard-ai", "https://developers.aivana.ai/"}
 
 failures, warnings = [], []
 def check(ok, msg):
@@ -63,6 +59,7 @@ pos = [next((k for k, l in enumerate(all_lines) if l.upper() == h), -1) for h in
 check(all(x >= 0 for x in pos) and pos == sorted(pos), f"section headings present (as headings) and in order: {HEADINGS}")
 pos = [flat.find(s) for s in IN_ORDER]
 check(all(x >= 0 for x in pos) and pos == sorted(pos), "jobs, projects and education extract in reading order")
+check(all(name in doc[0].get_text() for name in ["Sattvam Soft", "TeamOpine Solutions", "Zerobit Infotech"]), "all employers on page one")
 missing = [f for f in FACTS if f not in flat]
 check(not missing, f"{len(FACTS)} key facts/metrics present in extracted text" + (f" — missing: {missing}" if missing else ""))
 
@@ -99,7 +96,7 @@ for i, p in enumerate(doc, 1):
         warnings.append(f"page {i} has {free / usable:.0%} empty space at the bottom")
 
 # 6. Previews
-PREVIEW.mkdir(exist_ok=True)
+PREVIEW.mkdir(parents=True, exist_ok=True)
 for old in PREVIEW.glob("page-*.png"):
     old.unlink()
 for i, p in enumerate(doc, 1):
