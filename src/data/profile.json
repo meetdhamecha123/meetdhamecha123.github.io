@@ -1,20 +1,19 @@
 {
-  "years": "2.8",
   "headline": "Python Backend & Generative AI Engineer",
   "skills": {
-    "Programming and backend": "Python, FastAPI, Django REST Framework, asyncio, Celery, REST APIs, WebSockets, JWT, role-based access control",
-    "Generative AI and agents": "LangGraph, LangChain, MCP, RAG, structured outputs, tool calling, agent orchestration, document parsing, chunking, embeddings",
+    "Programming and full stack": "Python, FastAPI, Django REST Framework, asyncio, Celery, REST APIs, WebSockets, JWT, role-based access control, React, Next.js, TypeScript",
+    "Generative AI and agents": "LangGraph, LangChain, MCP, RAG, structured outputs, tool calling, agent orchestration, document parsing, chunking, embeddings, voice agents, dialogue flows",
     "LLMs and AI platforms": "Google Gemini, Gemini Omni, Veo, OpenAI GPT (ChatGPT), Anthropic Claude, Vertex AI, Amazon Bedrock, Ollama",
-    "LLM evaluation and security": "Hallucination detection, groundedness and citation checks, prompt-injection testing, guardrails, Langfuse, LangSmith",
+    "Machine learning and fine-tuning": "PyTorch, scikit-learn, CNN, ANN, Pandas, NumPy, Matplotlib, Seaborn, SHAP, feature engineering, hyperparameter tuning, LoRA, QLoRA, PEFT",
+    "LLM evaluation and security": "Hallucination detection, groundedness and citation checks, LLM-as-a-judge, prompt-injection testing, guardrails, Langfuse, LangSmith",
     "Databases and retrieval": "PostgreSQL, Redis, MongoDB, SQLite, Qdrant, pgvector, ChromaDB, hybrid search (BM25 + vector), Reciprocal Rank Fusion (RRF), cross-encoder reranking",
     "Cloud and deployment": "AWS (EC2, Lambda, S3, RDS, SQS, ECS/Fargate, CloudWatch), Google Cloud (Cloud Storage, Vertex AI, IAM), Terraform, Docker, Nginx, CI/CD",
-    "Testing and development": "Pytest, pytest-asyncio, Git, GitHub Actions, Postman, AI-assisted coding (Claude Code)"
+    "Testing and development": "Pytest, pytest-asyncio, type hints, packaging, PR reviews, Git, GitHub Actions, Postman, AI-assisted coding (Claude Code, Cursor, OpenAI Codex, Google Antigravity)"
   },
   "jobs": [
     {
       "company": "Sattvam Soft",
       "title": "Python Developer",
-      "dates": "May 2026 – October 2026",
       "bullets": [
         "Built the developer API for Aivana AI Studio so applications could request one combined answer from multiple models and stream it as it arrived.",
         "Implemented revocable API keys, prepaid billing with Stripe, and workspace rate limits. Rejected requests returned retry instructions without using customer credit.",
@@ -24,7 +23,6 @@
     {
       "company": "TeamOpine Solutions",
       "title": "Python Developer",
-      "dates": "January 2025 – May 2026",
       "bullets": [
         "Built FastAPI services with role-based access and Pydantic validation. Moved long-running tasks to Celery workers backed by Redis.",
         "Indexed documents by page and combined keyword and vector retrieval so users could trace answers to the source page, including text extracted with OCR.",
@@ -34,7 +32,6 @@
     {
       "company": "Zerobit Infotech",
       "title": "Software Engineer",
-      "dates": "July 2024 – December 2024",
       "bullets": [
         "Built Django REST Framework endpoints for multi-tenant applications and optimized PostgreSQL and MySQL queries.",
         "Deployed Python services on Ubuntu with Nginx, Gunicorn and PostgreSQL connection pooling."

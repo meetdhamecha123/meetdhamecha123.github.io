@@ -20,8 +20,8 @@ MM = 72 / 25.4
 MARGIN = {"top": 14 * MM, "right": 16 * MM, "bottom": 13 * MM, "left": 16 * MM}
 
 HEADINGS = ["PROFESSIONAL SUMMARY", "CORE TECHNICAL SKILLS", "PROFESSIONAL EXPERIENCE", "COMPANY PROJECTS", "PERSONAL PROJECTS", "EDUCATION"]
-FACTS = ["2.8 years", "May 2026 – October 2026", "January 2025 – May 2026", "July 2024 – December 2024",
-         "2020 – 2024", "HireSense AI", "2,971", "160", "46 tests",
+HIDDEN = ["years of experience", "May 2026", "October 2026", "January 2025", "July 2024", "December 2024", "2020", "2024"]
+FACTS = ["HireSense AI", "2,971", "160", "46 tests",
          "meetdhamecha82@gmail.com", "+91 8401447120"]
 IN_ORDER = ["Professional Experience", "Python Developer | Sattvam Soft", "Python Developer | TeamOpine Solutions",
             "Software Engineer | Zerobit Infotech", "Company Projects", "Pixtura", "Document Intelligence System", "Multi-Site Data Collection",
@@ -62,6 +62,9 @@ check(all(x >= 0 for x in pos) and pos == sorted(pos), "jobs, projects and educa
 check(all(name in doc[0].get_text() for name in ["Sattvam Soft", "TeamOpine Solutions", "Zerobit Infotech"]), "all employers on page one")
 missing = [f for f in FACTS if f not in flat]
 check(not missing, f"{len(FACTS)} key facts/metrics present in extracted text" + (f" — missing: {missing}" if missing else ""))
+
+shown = [h for h in HIDDEN if h in flat]
+check(not shown, "job dates, education years and years of experience are hidden" + (f" — found: {shown}" if shown else ""))
 
 # 4. Hyperlinks
 found = {l.get("uri") for p in doc for l in p.get_links() if l.get("uri")}

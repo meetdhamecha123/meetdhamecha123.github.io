@@ -11,7 +11,7 @@ export default function Index() {
     <main><ExperienceSection /><ProjectsSection /><SkillsSection /><AdditionalProjects />
       <section id="education" className="portfolio-section"><h2>Education</h2>
         <h3 className="text-xl font-semibold">Bachelor of Science in Information Technology</h3>
-        <p className="mt-2">Veer Narmad South Gujarat University · 2020 – 2024</p>
+        <p className="mt-2">Veer Narmad South Gujarat University</p>
         <p className="text-sm text-muted-foreground">J.P. Dawer Institute of Information Science &amp; Technology, Surat</p>
       </section><ContactSection />
     </main>

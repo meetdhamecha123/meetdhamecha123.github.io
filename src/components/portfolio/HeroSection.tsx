@@ -10,7 +10,7 @@ export default function HeroSection() {
           <p className="font-mono text-sm text-primary">Surat, Gujarat, India</p>
           <h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-6xl">Meet Dhamecha</h1>
           <p className="mt-3 text-2xl font-medium tracking-tight">{profile.headline}</p>
-          <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">I have {profile.years} years of experience. At Sattvam Soft, I built a multi-model API that lets developers stream answers, set spending limits and track usage by API key.</p>
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">At Sattvam Soft, I built a multi-model API that lets developers stream answers, set spending limits and track usage by API key.</p>
           <p className="mt-3 text-sm text-muted-foreground">Available for remote roles with US and Canadian working-hour overlap, including night shifts.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a className="action primary-action" href="/Meet_Dhamecha_Resume.pdf" download><Download size={16} />Download Resume</a>

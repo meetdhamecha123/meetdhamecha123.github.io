@@ -40,7 +40,6 @@ export const caseStudies: CaseStudy[] = [
     kind: "client",
     title: "Aivana AI Studio",
     tagline: "Multi-Model AI Developer Platform",
-    meta: "May 2026 – Oct 2026",
     links: [{ label: "Developer platform", href: "https://developers.aivana.ai" }, { label: "Documentation", href: "https://developers.aivana.ai/docs/introduction" }, { label: "Playground", href: "https://developers.aivana.ai/playground" }],
     stack: [{ items: ["Amazon DynamoDB", "Stripe", "SSE streaming", "Python & Node.js SDKs", "CLI"] }],
     description:

@@ -5,6 +5,6 @@ export default function SkillsSection() {
     <dl className="grid gap-5 sm:grid-cols-2">{Object.entries(profile.skills).map(([group, skills]) =>
       <div key={group}><dt className="mb-1 font-semibold">{group}</dt><dd className="text-sm leading-relaxed text-muted-foreground">{skills}</dd></div>)}</dl>
     <div className="mt-6"><h3 className="mb-1 font-semibold">Additional tools and technologies</h3>
-      <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">Analytics and automation projects use Pandas, NumPy, scikit-learn, Power BI, DAX, Selenium, BeautifulSoup and n8n. I’ve also used React, TypeScript, FFmpeg, PyTorch and OpenCV for interfaces and media pipelines.</p></div>
+      <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">I used React for the dashboards in KathaToon AI, Pixtura and Synapse. Pandas, NumPy and scikit-learn support my churn prediction and demand forecasting work, and PyTorch and OpenCV run the video upscaling pipeline. I’ve also used FFmpeg, Power BI, DAX, Selenium, BeautifulSoup and n8n for media, reporting and automation.</p></div>
   </section>;
 }
