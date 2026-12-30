@@ -9,13 +9,14 @@
 <h2>Professional Summary</h2>
 <p>Python backend and generative AI engineer with 2.8 years of experience building APIs and tools that turn unstructured documents and messages into usable data. At Sattvam Soft, I built streaming access and billing controls for a multi-model developer platform. At TeamOpine Solutions, I implemented page-level retrieval so users could check an answer against the original document.</p>
 <h2 class="skills">Core Technical Skills</h2>
-<p><strong>Generative AI and agents</strong> · LangGraph, LangChain, MCP, RAG, structured outputs, tool calling, agent orchestration</p>
+<p><strong>Generative AI and agents</strong> · LangGraph, LangChain, MCP, RAG, structured outputs, tool calling, agent orchestration, document parsing, chunking, embeddings</p>
 <p><strong>LLMs and AI platforms</strong> · Google Gemini, Gemini Omni, Veo, OpenAI GPT (ChatGPT), Anthropic Claude, Vertex AI, Amazon Bedrock, Ollama</p>
-<p><strong>Programming and backend</strong> · Python, FastAPI, Django REST Framework, asyncio, Celery, REST APIs, WebSockets</p>
+<p><strong>LLM evaluation and security</strong> · Hallucination detection, groundedness and citation checks, prompt-injection testing, guardrails, Langfuse, LangSmith</p>
+<p><strong>Programming and backend</strong> · Python, FastAPI, Django REST Framework, asyncio, Celery, REST APIs, WebSockets, JWT, role-based access control</p>
 <p><strong>Databases and retrieval</strong> · PostgreSQL, Redis, MongoDB, SQLite, Qdrant, pgvector, ChromaDB, hybrid search (BM25 + vector), Reciprocal Rank Fusion (RRF), cross-encoder reranking</p>
-<p><strong>Cloud and deployment</strong> · AWS (EC2, Lambda, S3, RDS), Google Cloud (Cloud Storage, Vertex AI, IAM), Docker, Nginx, CI/CD</p>
+<p><strong>Cloud and deployment</strong> · AWS (EC2, Lambda, S3, RDS, SQS, ECS/Fargate, CloudWatch), Google Cloud (Cloud Storage, Vertex AI, IAM), Terraform, Docker, Nginx, CI/CD</p>
 <p><strong>Testing and development</strong> · Pytest, pytest-asyncio, Git, GitHub Actions, Postman</p>
-<p><strong>Additional AI work</strong> · Voice agent design, dialogue flows and model fine-tuning</p>
+<p><strong>Additional AI work</strong> · Voice agent design, dialogue flows, model fine-tuning, AI-assisted coding</p>
 <h2>Professional Experience</h2>
 <h3>Python Developer | Sattvam Soft</h3>
 <p class="meta">May 2026 – October 2026 · Surat, India</p>
@@ -76,10 +77,10 @@
   <li>Designed a separate LangGraph workflow for structured extraction and scored candidate matching. A recorded run passed 46 tests with mocked integrations.</li>
 </ul>
 <h3>Synapse — Verified AI Data Workspace</h3>
-<p class="meta">Personal project · FastAPI, LangGraph, DuckDB, Qdrant</p>
+<p class="meta">Personal project · FastAPI, LangGraph, DuckDB, Qdrant, Amazon Bedrock, Docker Compose, AWS EC2</p>
 <ul>
   <li>Built an agent that checks SQL totals with independent queries, cites document pages, and asks for approval before sending results to Slack or Google Workspace.</li>
-  <li>Built hybrid RAG with BM25, vector search and RRF. Reranking once per question cut profiled retrieval from 27.1 to 3.7 seconds. Wrote 89 tests and a SQL evaluation harness.</li>
+  <li>Built hybrid RAG with BM25, vector search and RRF. Reranking cut profiled retrieval from 27.1 to 3.7 seconds. Measured 0.92 groundedness and wrote 89 tests with a SQL evaluation harness.</li>
 </ul>
 <h3>Switchboard AI — Local Multi-Model Gateway</h3>
 <p class="meta">Personal open-source project · FastAPI, asyncio, SSE · <a href="https://github.com/meetdhamecha/switchboard-ai">GitHub repository</a></p>
