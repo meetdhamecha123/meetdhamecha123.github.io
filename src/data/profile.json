@@ -4,8 +4,9 @@
   "skills": {
     "Programming and backend": "Python, FastAPI, Django REST Framework, asyncio, Celery, REST APIs, WebSockets",
     "Generative AI and agents": "LangGraph, LangChain, MCP, RAG, structured outputs, tool calling, agent orchestration",
-    "Databases and retrieval": "PostgreSQL, Redis, MongoDB, SQLite, Qdrant, pgvector, ChromaDB, hybrid search",
-    "Cloud and deployment": "AWS EC2, Lambda, S3, Docker, CI/CD",
+    "LLMs and AI platforms": "Google Gemini, Gemini Omni, Veo, OpenAI GPT (ChatGPT), Anthropic Claude, Vertex AI, Amazon Bedrock, Ollama",
+    "Databases and retrieval": "PostgreSQL, Redis, MongoDB, SQLite, Qdrant, pgvector, ChromaDB, hybrid search (BM25 + vector), Reciprocal Rank Fusion (RRF), cross-encoder reranking",
+    "Cloud and deployment": "AWS (EC2, Lambda, S3, RDS), Google Cloud (Cloud Storage, Vertex AI, IAM), Docker, Nginx, CI/CD",
     "Testing and development": "Pytest, pytest-asyncio, Git, GitHub Actions, Postman"
   },
   "jobs": [
